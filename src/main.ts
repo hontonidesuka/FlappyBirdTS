@@ -518,20 +518,23 @@ export const state$ = (csvContents: string): Observable<State> => {
 // The following simply runs your main function on window load.  Make sure to leave it in place.
 // You should not need to change this, beware if you are.
 if (typeof window !== "undefined") {
-    const { protocol, hostname, port } = new URL(import.meta.url);
-    const baseUrl = `${protocol}//${hostname}${port ? `:${port}` : ""}`;
-    // Use import.meta.env.BASE_URL for proper base path handling in production
-    const csvUrl = `${baseUrl}${import.meta.env.BASE_URL || "/"}map.csv`;
+    // Use Vite's BASE_URL which is automatically set based on the config
+    const csvUrl = `${import.meta.env.BASE_URL}map.csv`;
+    console.log("Attempting to fetch CSV from:", csvUrl);
+    console.log("BASE_URL:", import.meta.env.BASE_URL);
 
     // Get the file from URL
     const csv$ = fromFetch(csvUrl).pipe(
+        tap(() => console.log("Starting CSV fetch...")),
         switchMap(response => {
+            console.log("CSV fetch response:", response.status, response.ok);
             if (response.ok) {
                 return response.text();
             } else {
                 throw new Error(`Fetch error: ${response.status}`);
             }
         }),
+        tap(content => console.log("CSV content loaded, length:", content.length)),
         catchError(err => {
             console.error("Error fetching the CSV file:", err);
             throw err;
@@ -542,9 +545,12 @@ if (typeof window !== "undefined") {
     const click$ = fromEvent(document.body, "mousedown").pipe(take(1));
 
     csv$.pipe(
+        tap(contents => console.log("CSV loaded successfully, starting game setup...")),
         switchMap(contents =>
             fromEvent(document.body, "mousedown").pipe(
+                tap(() => console.log("Mouse click detected, initializing game...")),
                 switchMap(() => {
+                    console.log("Creating game state observable...");
                     let runStates: State[] = [];
                     const game$ = state$(contents).pipe(
                         tap(s => runStates.push(s)),
@@ -581,5 +587,9 @@ if (typeof window !== "undefined") {
                 }),
             ),
         ),
-    ).subscribe();
+    ).subscribe({
+        next: () => console.log("Game state updated"),
+        error: (err) => console.error("Game subscription error:", err),
+        complete: () => console.log("Game subscription completed")
+    });
 }

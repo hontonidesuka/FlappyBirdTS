@@ -1,17 +1,3 @@
-/**
- * Inside this file you will use the classes and functions from rx.js
- * to add visuals to the svg element in index.html, animate them, and make them interactive.
- *
- * Study and complete the tasks in observable exercises first to get ideas.
- *
- * Course Notes showing Asteroids in FRP: https://tgdwyer.github.io/asteroids/
- *
- * You will be marked on your functional programming style
- * as well as the functionality that you implement.
- *
- * Document your code!
- */
-
 import "./style.css";
 
 import {
@@ -44,7 +30,7 @@ import { _, G, M } from "vitest/dist/chunks/reporters.d.BFLkQcL6.js";
 
 /** Utils */
 /**
- * A simple immutable vector class (Workshop4)
+ * A simple immutable vector class
  */
 
 class Vec {

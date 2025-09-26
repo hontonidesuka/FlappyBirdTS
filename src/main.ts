@@ -520,7 +520,8 @@ export const state$ = (csvContents: string): Observable<State> => {
 if (typeof window !== "undefined") {
     const { protocol, hostname, port } = new URL(import.meta.url);
     const baseUrl = `${protocol}//${hostname}${port ? `:${port}` : ""}`;
-    const csvUrl = `${baseUrl}/assets/map.csv`;
+    // Use import.meta.env.BASE_URL for proper base path handling in production
+    const csvUrl = `${baseUrl}${import.meta.env.BASE_URL || "/"}map.csv`;
 
     // Get the file from URL
     const csv$ = fromFetch(csvUrl).pipe(

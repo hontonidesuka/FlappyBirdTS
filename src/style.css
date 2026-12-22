@@ -1,39 +1,59 @@
+:root {
+    --sky: #4ec0ca;
+    --grass: #5ee270;
+    --outline: #543847;
+    --cream: #fbf3c4;
+    --sand: #ded895;
+    --orange: #e8622c;
+    --pixel-font: "Press Start 2P", monospace;
+}
+
 body {
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     align-items: center;
+    min-height: 100vh;
     margin: 0;
-    padding: 2em 1em;
-    background-color: rgb(161, 161, 161);
+    padding: 2em 0.75em;
+    background: var(--sky) url("/background-day.png") repeat-x center bottom;
+    background-attachment: fixed;
+    image-rendering: pixelated;
+    color: var(--outline);
     font-family: arial, helvetica, sans-serif;
 }
 
 h1 {
-    margin: 0 0 0.5em;
-    padding: 0.1em 0.3em;
-    font-size: 2.5em;
-    background-color: rgb(214, 214, 214);
-    border-radius: 0.05em;
+    margin: 0 0 0.8em;
+    color: white;
+    font: 400 clamp(1.4rem, 6vw, 2.5rem) / 1.2 var(--pixel-font);
+    text-align: center;
+    text-shadow:
+        3px 0 var(--outline),
+        -3px 0 var(--outline),
+        0 3px var(--outline),
+        0 -3px var(--outline),
+        3px 6px var(--outline),
+        -3px 6px var(--outline);
 }
 
 main {
     box-sizing: border-box;
     width: 100%;
-    max-width: 650px;
-    padding: 1em;
-    background-color: rgb(238, 238, 238);
-    border-radius: 0.25em;
-    box-shadow: 0 0 0.5em rgb(20, 20, 20);
+    /* Keep the whole game on screen in short windows */
+    max-width: max(320px, min(780px, calc((100vh - 230px) * 1.5)));
+    background-color: var(--sand);
+    border: 4px solid var(--outline);
+    border-radius: 6px;
+    box-shadow: 0 8px 0 rgb(84 56 71 / 45%);
+    overflow: hidden;
 }
 
 #svgCanvas {
     display: block;
-    box-sizing: border-box;
     width: 100%;
-    border: 5px solid rgb(77, 77, 77);
-    background: rgb(78, 192, 202) url("/background-day.png") repeat-x 0 0 / auto
-        100%;
-    image-rendering: pixelated;
+    border-bottom: 4px solid var(--outline);
+    background: var(--sky) url("/background-day.png") repeat-x 0 0 / auto 100%;
     cursor: pointer;
     /* Taps should flap, not zoom, scroll or select text */
     touch-action: none;
@@ -41,33 +61,169 @@ main {
     -webkit-user-select: none;
 }
 
-#svgCanvas rect {
-    fill: rgb(46, 125, 50);
-    stroke: black;
+/* Tints the background as the score climbs. The pipes keep their colours. */
+.tint,
+#stars {
+    opacity: 0;
+    transition: opacity 2s;
+}
+
+#sky.sunset .sunset,
+#sky.sunrise .sunrise {
+    opacity: 0.8;
+}
+
+#sky.night .night {
+    opacity: 1;
+}
+
+.tint.night {
+    mix-blend-mode: multiply;
+}
+
+#stars {
+    fill: #fff6cf;
+}
+
+#sky.night + #stars {
+    opacity: 0.9;
+}
+
+.pipe {
+    fill: url("#pipeFill");
+    stroke: var(--outline);
     stroke-width: 2px;
 }
 
-#svgCanvas text {
-    fill: white;
-    stroke: black;
-    stroke-width: 5px;
+.heart {
+    fill: #e8353b;
+    stroke: var(--outline);
+    stroke-width: 1px;
     paint-order: stroke;
-    font-weight: bold;
+}
+
+.heart.lost {
+    fill: rgb(84 56 71 / 45%);
+}
+
+#svgCanvas text {
+    font-family: var(--pixel-font);
     text-anchor: middle;
 }
 
+#scoreText,
 #messageTitle {
-    font-size: 30px;
+    fill: white;
+    stroke: var(--outline);
+    stroke-width: 7px;
+    paint-order: stroke;
+    font-size: 28px;
+}
+
+#svgCanvas #bestText {
+    fill: white;
+    stroke: var(--outline);
+    stroke-width: 5px;
+    paint-order: stroke;
+    font-size: 14px;
+    text-anchor: end;
+}
+
+#panel {
+    fill: var(--cream);
+    stroke: var(--outline);
+    stroke-width: 4px;
+}
+
+#messageScore,
+#messageBest,
+#messageHint {
+    fill: var(--outline);
+    font-size: 18px;
 }
 
 #messageHint {
-    font-size: 20px;
+    fill: #b8400f;
+    font-size: 16px;
 }
 
-#info {
+/* Before the first flap there is no panel, so the birb stays in view */
+#message.ready #messageBest,
+#message.ready #messageHint {
+    fill: white;
+    stroke: var(--outline);
+    stroke-width: 6px;
+    paint-order: stroke;
+}
+
+#controls {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
-    margin-top: 1em;
-    font-size: 1.2em;
+    gap: 0.25em 1em;
+    padding: 0.5em 1em;
+}
+
+#controls p {
+    flex: 1 1 12em;
+    margin: 0;
+    line-height: 1.8;
+}
+
+kbd {
+    padding: 0.15em 0.45em;
+    background: var(--cream);
+    border: 2px solid var(--outline);
+    border-radius: 4px;
+    font: inherit;
+    font-size: 0.85em;
     font-weight: bold;
+}
+
+.switch {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    min-height: 44px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.switch input {
+    appearance: none;
+    width: 48px;
+    height: 26px;
+    margin: 0;
+    background: linear-gradient(var(--cream), var(--cream)) 3px center / 16px
+        16px no-repeat #a39a6b;
+    border: 3px solid var(--outline);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.switch input:checked {
+    background-color: var(--orange);
+    background-position-x: calc(100% - 3px);
+}
+
+.switch input:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 2px;
+}
+
+/* Read out by screen readers only */
+#status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+@media (max-width: 560px) {
+    #controls p {
+        flex-basis: 100%;
+    }
 }

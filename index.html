@@ -10,28 +10,113 @@
         <h1>Flappy Birb</h1>
         <main id="main">
             <svg id="svgCanvas" viewBox="0 0 600 400">
+                <defs>
+                    <linearGradient id="pipeFill">
+                        <stop offset="0.12" stop-color="#9ce659" />
+                        <stop offset="0.12" stop-color="#e4fd8b" />
+                        <stop offset="0.24" stop-color="#e4fd8b" />
+                        <stop offset="0.24" stop-color="#8fd84a" />
+                        <stop offset="0.6" stop-color="#73bf2e" />
+                        <stop offset="0.82" stop-color="#73bf2e" />
+                        <stop offset="0.82" stop-color="#558022" />
+                    </linearGradient>
+                    <linearGradient id="sunsetFill" x2="0" y2="1">
+                        <stop offset="0" stop-color="#6a4c93" />
+                        <stop offset="0.4" stop-color="#f2726f" />
+                        <stop offset="0.65" stop-color="#ffc15e" />
+                        <stop
+                            offset="0.8"
+                            stop-color="#c98a3c"
+                            stop-opacity="0.5"
+                        />
+                    </linearGradient>
+                    <linearGradient id="sunriseFill" x2="0" y2="1">
+                        <stop offset="0" stop-color="#8fb8ee" />
+                        <stop offset="0.45" stop-color="#f9c1d4" />
+                        <stop offset="0.65" stop-color="#ffe7b0" />
+                        <stop
+                            offset="0.8"
+                            stop-color="#ffe7b0"
+                            stop-opacity="0.2"
+                        />
+                    </linearGradient>
+                </defs>
+                <g id="sky" class="day">
+                    <rect
+                        class="tint sunset"
+                        width="600"
+                        height="400"
+                        fill="url(#sunsetFill)"
+                    />
+                    <rect
+                        class="tint sunrise"
+                        width="600"
+                        height="400"
+                        fill="url(#sunriseFill)"
+                    />
+                    <rect
+                        class="tint night"
+                        width="600"
+                        height="400"
+                        fill="#4a5596"
+                    />
+                </g>
+                <g id="stars">
+                    <rect x="251" y="85" width="2" height="2" />
+                    <rect x="115" y="192" width="3" height="3" />
+                    <rect x="415" y="130" width="2" height="2" />
+                    <rect x="168" y="31" width="4" height="4" />
+                    <rect x="78" y="13" width="2" height="2" />
+                    <rect x="421" y="148" width="3" height="3" />
+                    <rect x="306" y="212" width="2" height="2" />
+                    <rect x="70" y="64" width="2" height="2" />
+                    <rect x="542" y="145" width="3" height="3" />
+                    <rect x="378" y="78" width="2" height="2" />
+                    <rect x="186" y="35" width="4" height="4" />
+                    <rect x="278" y="62" width="2" height="2" />
+                    <rect x="36" y="172" width="3" height="3" />
+                    <rect x="276" y="212" width="2" height="2" />
+                    <rect x="288" y="57" width="2" height="2" />
+                    <rect x="178" y="87" width="3" height="3" />
+                    <rect x="306" y="168" width="2" height="2" />
+                    <rect x="391" y="30" width="2" height="2" />
+                    <rect x="355" y="179" width="3" height="3" />
+                    <rect x="407" y="137" width="2" height="2" />
+                </g>
                 <g id="scene"></g>
-                <g id="overlay">
+                <g id="hud">
+                    <g id="hearts"></g>
+                    <text id="scoreText" x="300" y="50">0</text>
+                    <text id="bestText" x="584" y="38"></text>
+                </g>
+                <g id="message">
+                    <rect id="panel" x="110" y="105" width="380" height="190" />
                     <image
                         id="gameOverImage"
-                        x="150"
-                        y="100"
-                        width="300"
-                        height="66"
-                        visibility="hidden"
-                    ></image>
-                    <text id="messageTitle" x="300" y="215">Loading…</text>
-                    <text id="messageHint" x="300" y="250"></text>
+                        x="180"
+                        y="125"
+                        width="240"
+                        height="53"
+                    />
+                    <text id="messageTitle" x="300" y="168">Loading</text>
+                    <text id="messageScore" x="300" y="208"></text>
+                    <text id="messageBest" x="300" y="236"></text>
+                    <text id="messageHint" x="300" y="272"></text>
                 </g>
             </svg>
-            <div id="info">
-                <span>Lives: <span id="livesText">3</span></span>
-                <span>Score: <span id="scoreText">0</span></span>
+            <div id="controls">
+                <p><kbd>Space</kbd>, click or tap to flap</p>
+                <label class="switch" title="Press M">
+                    <input id="soundToggle" type="checkbox" checked />
+                    Sound
+                </label>
+                <label class="switch" title="Press G">
+                    <input id="ghostToggle" type="checkbox" checked />
+                    Ghosts
+                </label>
             </div>
+            <p id="status" aria-live="polite"></p>
         </main>
-        <p id="controls">
-            Press <kbd>Space</kbd>, click or tap the game to flap.
-        </p>
         <script type="module" src="/src/main.ts"></script>
     </body>
 </html>

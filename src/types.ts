@@ -1,4 +1,4 @@
-/** Constants and types shared by the game logic and the renderer. */
+/** Constants and types shared by the game logic, sounds and renderer. */
 
 export const Viewport = {
     CANVAS_WIDTH: 600,
@@ -23,6 +23,28 @@ export const Constants = {
     MAX_GHOSTS: 5,
     /** Ignore input just after a game ends, so a late flap doesn't restart. */
     RESTART_DELAY_TICKS: 20,
+    /** How long the birb flickers after losing a life. */
+    HURT_TICKS: 40,
+} as const;
+
+/** How the game gets harder with every pipe. */
+export const Difficulty = {
+    SPEED_PER_POINT: 0.02,
+    MAX_SPEED: 1.6,
+    GAP_SHRINK_PER_PIPE: 0.01,
+    MIN_GAP_SCALE: 0.75,
+    MIN_GAP: 110,
+} as const;
+
+/** The pipes that are made up once the map has run out. */
+export const Endless = {
+    PIPE_INTERVAL_MS: 2000,
+    MIN_GAP_Y: 100,
+    MAX_GAP_Y: 300,
+    /** Neighbouring gaps stay close enough to reach at full speed. */
+    MAX_GAP_SHIFT: 100,
+    MIN_GAP_HEIGHT: 140,
+    MAX_GAP_HEIGHT: 180,
 } as const;
 
 export type Pipe = Readonly<{
@@ -30,7 +52,7 @@ export type Pipe = Readonly<{
     x: number; // left edge
     gapY: number; // centre of the gap
     gapHeight: number;
-    entryTime: number; // when the pipe enters the screen (in ms)
+    entryTime: number; // course time when the pipe enters the screen (in ms)
 }>;
 
 export type Birb = Readonly<{
@@ -38,23 +60,35 @@ export type Birb = Readonly<{
     vel: number;
 }>;
 
-export type Phase = "ready" | "playing" | "won" | "lost";
+export type Phase = "ready" | "playing" | "lost";
 
-export type State = Readonly<{
-    phase: Phase;
-    pipes: readonly Pipe[];
-    birb: Birb;
-    time: number;
-    lives: number;
-    score: number;
-    lastHitPipe: number;
-    pipesPassed: readonly number[];
-    ticksSinceEnd: number;
-    /** Birb height at every tick of this run, replayed later as a ghost. */
-    path: readonly number[];
-    /** Paths of previous runs. */
-    ghosts: readonly (readonly number[])[];
+/** What is remembered between visits. */
+export type Saved = Readonly<{
+    best: number;
+    showGhosts: boolean;
+    soundOn: boolean;
 }>;
+
+export type State = Saved &
+    Readonly<{
+        phase: Phase;
+        pipes: readonly Pipe[];
+        birb: Birb;
+        /** Course time in ms. It runs faster as the game speeds up. */
+        time: number;
+        lives: number;
+        score: number;
+        /** Whether this run has beaten the best score. */
+        newBest: boolean;
+        lastHitPipe: number;
+        ticksSinceEnd: number;
+        /** Ticks left of the flicker shown after losing a life. */
+        hurtTicks: number;
+        /** Birb height at every tick of this run, replayed later as a ghost. */
+        path: readonly number[];
+        /** Paths of previous runs. */
+        ghosts: readonly (readonly number[])[];
+    }>;
 
 /** An action transforms one state into the next. */
 export type Action = (s: State) => State;

@@ -1,36 +1,37 @@
 <!doctype html>
-<html>
+<html lang="en">
     <head>
-        <title>FIT2102 A1 2025</title>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="icon" href="/favicon.ico" />
+        <title>Flappy Birb</title>
     </head>
     <body>
         <h1>Flappy Birb</h1>
-        <main id="main" class="flex col">
-            <svg id="svgCanvas" width="600" height="400">
-                <g id="gameOver" visibility="hidden">
-                    <rect
-                        x="225"
-                        y="176"
-                        fill="white"
-                        height="48"
-                        width="150"
-                    ></rect>
-                    <text x="235" y="206">Game Over</text>
+        <main id="main">
+            <svg id="svgCanvas" viewBox="0 0 600 400">
+                <g id="scene"></g>
+                <g id="overlay">
+                    <image
+                        id="gameOverImage"
+                        x="150"
+                        y="100"
+                        width="300"
+                        height="66"
+                        visibility="hidden"
+                    ></image>
+                    <text id="messageTitle" x="300" y="215">Loading…</text>
+                    <text id="messageHint" x="300" y="250"></text>
                 </g>
             </svg>
-            <div id="sideBar" class="flex col">
-                <div id="info" class="flex col">
-                    <div class="text">
-                        <span class="left">Lives: </span>
-                        <span class="right" id="livesText">...</span>
-                    </div>
-                    <div class="text">
-                        <span class="left">Score: </span>
-                        <span class="right" id="scoreText">...</span>
-                    </div>
-                </div>
+            <div id="info">
+                <span>Lives: <span id="livesText">3</span></span>
+                <span>Score: <span id="scoreText">0</span></span>
             </div>
         </main>
+        <p id="controls">
+            Press <kbd>Space</kbd>, click or tap the game to flap.
+        </p>
         <script type="module" src="/src/main.ts"></script>
     </body>
 </html>

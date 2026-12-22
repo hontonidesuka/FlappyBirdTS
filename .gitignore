@@ -23,8 +23,4 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-assets/build
-assets/dist
-assets/Linux
 *Zone.Identifier
-package-lock.json

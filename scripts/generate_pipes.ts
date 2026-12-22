@@ -49,7 +49,7 @@ const generatePipeCSV = ({
 };
 
 // --- Main Program ---
-const outputFile = new URL("../assets/map.csv", import.meta.url);
+const outputFile = new URL("../public/map.csv", import.meta.url);
 
 const csv = generatePipeCSV({ count: 20 });
 writeFileSync(outputFile, csv);
